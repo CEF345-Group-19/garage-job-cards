@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+node_modules/
+.env
+=======
 # Logs
 logs
 *.log
@@ -155,3 +159,4 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+>>>>>>> 6d62362e63599a701b8bdad880aa3fac81edeec8
