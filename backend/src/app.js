@@ -11,7 +11,7 @@ const app = express();
 app.use(helmet());
 app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
-app.use(morgan('dev'));
+if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 
 app.use('/api', routes);
 
