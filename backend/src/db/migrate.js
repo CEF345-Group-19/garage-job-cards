@@ -1,12 +1,12 @@
-// Runs every .sql file in /migrations that hasn't been applied yet, in name order.
-// Usage: npm run migrate
+// Runs every .sql file in /migrations that has not been applied yet, in name order.
+// CLI: npm run migrate     Tests import runMigrations() directly.
 const fs = require('fs');
 const path = require('path');
 const { pool } = require('./index');
 
 const dir = path.join(__dirname, '..', '..', 'migrations');
 
-async function migrate() {
+async function runMigrations({ log = console.log } = {}) {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
       name TEXT PRIMARY KEY,
@@ -26,18 +26,24 @@ async function migrate() {
       await client.query(sql);
       await client.query('INSERT INTO schema_migrations (name) VALUES ($1)', [file]);
       await client.query('COMMIT');
-      console.log(`applied ${file}`);
+      log(`applied ${file}`);
     } catch (err) {
       await client.query('ROLLBACK');
-      console.error(`FAILED ${file}: ${err.message}`);
-      process.exitCode = 1;
-      break;
+      throw new Error(`Migration ${file} failed: ${err.message}`);
     } finally {
       client.release();
     }
   }
-  await pool.end();
-  if (!process.exitCode) console.log('migrations up to date');
 }
 
-migrate();
+module.exports = { runMigrations };
+
+if (require.main === module) {
+  runMigrations()
+    .then(() => console.log('migrations up to date'))
+    .catch((err) => {
+      console.error(err.message);
+      process.exitCode = 1;
+    })
+    .finally(() => pool.end());
+}
