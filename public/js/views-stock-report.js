@@ -150,12 +150,15 @@
           '</div>' +
           resetBtnHtml +
           '</div>' +
-          '<section class="card">' +
-          '<div class="card__header"><h2 class="card__title">' +
+          '<details class="card">' +
+          '<summary class="btn btn--primary btn--block">' +
+          root.ui.icons.plus +
+          '<span>' +
           esc(s.parts.addTitle) +
-          '</h2></div>' +
-          '<div id="add-stock-alert" class="alert alert--error" role="alert" hidden style="margin-bottom:0.75rem;"></div>' +
-          '<form id="new-part-form" class="form-stack" novalidate>' +
+          '</span>' +
+          '</summary>' +
+          '<div id="add-stock-alert" class="alert alert--error" role="alert" hidden style="margin:0.75rem 0;"></div>' +
+          '<form id="new-part-form" class="form-stack" style="margin-top:0.9rem;" novalidate>' +
           '<div class="form-grid form-grid--3">' +
           '<div class="field">' +
           '<label class="field__label" for="pt-name">' +
@@ -201,7 +204,7 @@
           '</span>' +
           '</button>' +
           '</form>' +
-          '</section>' +
+          '</details>' +
           '<div class="section-gap filter-tabs" role="tablist" aria-label="Filter parts by stock level">' +
           '<button id="parts-filter-all" type="button" role="tab" aria-selected="' +
           (!state.lowOnly ? 'true' : 'false') +
@@ -378,13 +381,13 @@
               esc(s.report.colJobs) +
               '</th>' +
               '<th class="num">' +
+              esc(s.report.colTotal) +
+              '</th>' +
+              '<th class="num">' +
               esc(s.report.colParts) +
               '</th>' +
               '<th class="num">' +
               esc(s.report.colLabour) +
-              '</th>' +
-              '<th class="num">' +
-              esc(s.report.colTotal) +
               '</th>' +
               '</tr></thead>' +
               '<tbody>' +
@@ -398,15 +401,15 @@
                     '<td class="num">' +
                     esc(row.jobCount) +
                     '</td>' +
+                    '<td class="num"><strong>' +
+                    esc(root.utils.formatXAF(row.total)) +
+                    '</strong></td>' +
                     '<td class="num">' +
                     esc(root.utils.formatXAF(row.partsTotal)) +
                     '</td>' +
                     '<td class="num">' +
                     esc(root.utils.formatXAF(row.labourTotal)) +
                     '</td>' +
-                    '<td class="num"><strong>' +
-                    esc(root.utils.formatXAF(row.total)) +
-                    '</strong></td>' +
                     '</tr>'
                   );
                 })

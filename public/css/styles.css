@@ -386,6 +386,13 @@ textarea {
   text-decoration: none;
   font-weight: 600;
   font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.back-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .back-link:hover {
@@ -399,6 +406,7 @@ textarea {
   border-radius: var(--radius-lg);
   padding: var(--space-4);
   box-shadow: var(--shadow-xs);
+  min-width: 0;
 }
 
 .card + .card {
@@ -520,13 +528,7 @@ textarea {
 }
 
 .sticky-action-bar {
-  position: sticky;
-  bottom: calc(var(--bottom-nav-h) + var(--space-2));
-  z-index: 20;
-  margin-top: var(--space-4);
-  padding: var(--space-2);
-  background: rgba(244, 246, 249, 0.94);
-  border-radius: var(--radius-md);
+  margin-top: var(--space-2);
 }
 
 /* Forms */
@@ -575,6 +577,12 @@ textarea {
 .field__textarea {
   min-height: 92px;
   resize: vertical;
+}
+
+.field__input::placeholder,
+.field__textarea::placeholder {
+  text-transform: none;
+  color: var(--color-text-subtle);
 }
 
 .field__input:hover,
@@ -742,6 +750,7 @@ textarea {
   padding: var(--space-3) var(--space-4);
   box-shadow: var(--shadow-xs);
   text-decoration: none;
+  min-width: 0;
 }
 
 .stat-card--accent {
@@ -883,6 +892,7 @@ textarea {
   flex-direction: column;
   gap: var(--space-3);
   margin-bottom: var(--space-4);
+  min-width: 0;
 }
 
 .search-box {
@@ -908,6 +918,8 @@ textarea {
   display: flex;
   gap: var(--space-2);
   overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
   padding-bottom: 4px;
   -webkit-overflow-scrolling: touch;
 }
@@ -952,6 +964,7 @@ textarea {
   text-decoration: none;
   box-shadow: var(--shadow-xs);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 0;
 }
 
 .job-card:hover {
@@ -961,7 +974,8 @@ textarea {
 
 .job-card__top {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
 }
@@ -977,6 +991,8 @@ textarea {
   border: 1px solid #c5d4e6;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .job-card__ref {
@@ -1131,6 +1147,7 @@ textarea {
   text-align: right;
   font-weight: 600;
   color: var(--color-text);
+  overflow-wrap: anywhere;
 }
 
 /* Parts line items inside a job card */
@@ -1218,16 +1235,17 @@ textarea {
   gap: var(--space-3);
 }
 
-.part-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  box-shadow: var(--shadow-xs);
-}
+  .part-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    box-shadow: var(--shadow-xs);
+    min-width: 0;
+  }
 
 .part-card--low {
   border-color: var(--color-danger-border);
@@ -1277,7 +1295,7 @@ textarea {
 
 .data-table th,
 .data-table td {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2);
   border-bottom: 1px solid var(--color-border);
   text-align: left;
   white-space: nowrap;
@@ -1596,17 +1614,62 @@ textarea {
 }
 
 /* Narrow phone tweaks */
-@media (max-width: 390px) {
+@media (max-width: 420px) {
   .brand__sub {
     display: none;
+  }
+
+  .mode-pill {
+    display: none;
+  }
+
+  .main-content {
+    padding: var(--space-3) var(--space-3) calc(var(--bottom-nav-h) + var(--space-5));
+  }
+
+  .stat-card {
+    padding: var(--space-3);
+  }
+
+  .stat-card__value--money {
+    font-size: 1rem;
   }
 
   .stepper__label {
     font-size: 0.62rem;
   }
 
-  .mode-pill {
-    display: none;
+  .receipt-sheet {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .receipt-table {
+    font-size: 0.78rem;
+  }
+
+  .receipt-table th,
+  .receipt-table td {
+    padding: 6px 2px;
+  }
+
+  .job-card__top > div {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    flex-wrap: nowrap;
+  }
+
+  .receipt-head__name {
+    font-size: var(--text-lg);
+  }
+
+  .app-header__inner {
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .data-table {
+    font-size: 0.78rem;
   }
 }
 
