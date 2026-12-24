@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183153" />
+    <title>WrenchCard — Garage Job Cards</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Offline status banner (shown automatically when browser loses connection) -->
+    <div id="offline-banner" class="offline-banner" role="alert" hidden></div>
+
+    <!-- App shell -->
+    <div id="app-shell" class="app-shell">
+      <!-- Top bar (mobile header + desktop bar) -->
+      <header id="app-header" class="app-header" hidden>
+        <div class="app-header__inner">
+          <a href="#home" class="brand brand--compact" aria-label="WrenchCard Home">
+            <svg class="brand__mark" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+              <rect x="2" y="2" width="32" height="32" rx="9" fill="#183153" />
+              <path
+                d="M11 8h10l4 4v16a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z"
+                fill="#ffffff"
+                fill-opacity="0.14"
+              />
+              <path
+                d="M22.8 11.4a4.2 4.2 0 0 0-5.1 5.1l-6.3 6.3a1.6 1.6 0 0 0 2.3 2.3l6.3-6.3a4.2 4.2 0 0 0 5.1-5.1l-2.3 2.3-2.3-.5-.5-2.3 2.8-1.8Z"
+                fill="#f59e0b"
+              />
+              <circle cx="12.5" cy="24" r="0.9" fill="#183153" />
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">WrenchCard</span>
+              <span id="header-workshop" class="brand__sub">Buea Auto Workshop</span>
+            </span>
+          </a>
+
+          <div class="header-actions">
+            <span id="mock-pill" class="mode-pill" hidden>Demo data</span>
+            <div class="user-chip">
+              <span id="header-user-name" class="user-chip__name"></span>
+              <span id="header-user-role" class="user-chip__role"></span>
+            </div>
+            <button id="btn-logout" type="button" class="btn btn--ghost btn--sm" aria-label="Sign out">
+              Sign out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-layout">
+        <!-- Desktop sidebar navigation (hidden on mobile and on login screen) -->
+        <aside id="side-nav" class="side-nav" aria-label="Primary navigation" hidden></aside>
+
+        <!-- Main content area -->
+        <main id="main-content" class="main-content" tabindex="-1"></main>
+      </div>
+
+      <!-- Mobile bottom navigation bar (hidden on desktop and on login screen) -->
+      <nav id="bottom-nav" class="bottom-nav" aria-label="Mobile navigation" hidden></nav>
+    </div>
+
+    <!-- Accessible toast notification -->
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+    <!-- Accessible confirmation modal -->
+    <div id="modal-root" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+        <h2 id="modal-title" class="modal-card__title"></h2>
+        <p id="modal-body" class="modal-card__body"></p>
+        <div class="modal-card__actions">
+          <button id="modal-cancel" type="button" class="btn btn--secondary"></button>
+          <button id="modal-confirm" type="button" class="btn btn--primary"></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/strings.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/views-auth-home.js"></script>
+    <script src="js/views-jobs.js"></script>
+    <script src="js/views-stock-report.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
