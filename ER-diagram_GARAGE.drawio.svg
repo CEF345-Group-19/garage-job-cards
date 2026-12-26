@@ -1,0 +1,1861 @@
+<svg host="65bd71144e" xmlns="http://www.w3.org/2000/svg" style="background: transparent; background-color: transparent; color-scheme: light;" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1461px" height="1365px" viewBox="0 0 1461 1365" id="ge-svg-mTuquc7XtwXqD5moI1Y8" content="&lt;mxfile&gt;&lt;diagram name=&quot;Garage ER&quot; id=&quot;garage-er&quot;&gt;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&lt;/diagram&gt;&lt;/mxfile&gt;">
+    <style type="text/css">
+        @supports (color: light-dark(#000, #fff)) { #ge-svg-mTuquc7XtwXqD5moI1Y8 { --ge-adaptive-fg: light-dark(#000000, var(--ge-light-color, #ffffff)); } }
+    </style>
+    <defs/>
+    <g>
+        <g data-cell-id="0">
+            <g data-cell-id="1">
+                <g data-cell-id="edge0">
+                    <g>
+                        <path d="M 397 87 L 572 87" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 572 82.65 L 563.3 87 L 572 91.35" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge1">
+                    <g>
+                        <path d="M 397 146 L 455 146 L 455 553 L 397 553" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 397 557.35 L 405.7 553 L 397 548.65" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge2">
+                    <g>
+                        <path d="M 397 175 L 484 175 L 484 873 L 397 873" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 397 877.35 L 405.7 873 L 397 868.65" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge3">
+                    <g>
+                        <path d="M 397 204 L 516 204 L 516 626 L 572 626" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 572 621.65 L 563.3 626 L 572 630.35" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge4">
+                    <g>
+                        <path d="M 48 553 L 7 553 L 7 844 L 48 844" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 48 839.65 L 39.3 844 L 48 848.35" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge5">
+                    <g>
+                        <path d="M 397 588 L 441 588 L 441 1121 L 572 1121" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 572 1116.65 L 563.3 1121 L 572 1125.35" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge6">
+                    <g>
+                        <path d="M 746 254 L 746 291" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 750.35 291 L 746 282.3 L 741.65 291" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge7">
+                    <g>
+                        <path d="M 746 510 L 746 553" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 750.35 553 L 746 544.3 L 741.65 553" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge8">
+                    <g>
+                        <path d="M 746 946 L 746 1019" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 750.35 1019 L 746 1010.3 L 741.65 1019" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge9">
+                    <g>
+                        <path d="M 921 655 L 993 655 L 993 102 L 1095 102" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 1095 97.65 L 1086.3 102 L 1095 106.35" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge10">
+                    <g>
+                        <path d="M 921 691 L 1023 691 L 1023 422 L 1095 422" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 1095 417.65 L 1086.3 422 L 1095 426.35" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge11">
+                    <g>
+                        <path d="M 921 728 L 1095 728" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 1095 723.65 L 1086.3 728 L 1095 732.35" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="edge12">
+                    <g>
+                        <path d="M 1277 963 L 1277 1004" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="stroke" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                        <path d="M 1281.35 1004 L 1277 995.3 L 1272.65 1004" fill="none" stroke="#000000" stroke-width="1.7" stroke-miterlimit="10" pointer-events="all" style="stroke: var(--ge-adaptive-fg, #000000);"/>
+                    </g>
+                </g>
+                <g data-cell-id="Garage">
+                    <g>
+                        <rect x="48" y="0" width="349" height="394" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Garage_title">
+                        <g>
+                            <rect x="48" y="0" width="349" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 347px; height: 1px; padding-top: 22px; margin-left: 49px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Garage
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="223" y="28" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Garage
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_divider1"/>
+                    <g data-cell-id="Garage_divider2"/>
+                    <g data-cell-id="Garage_vertical"/>
+                    <g data-cell-id="Garage_key0">
+                        <g>
+                            <rect x="48" y="44" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="74" y="68.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field0">
+                        <g>
+                            <rect x="112" y="44" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="69.5">
+                                    Garage_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field1">
+                        <g>
+                            <rect x="112" y="79" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="104.5">
+                                    Name
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field2">
+                        <g>
+                            <rect x="112" y="114" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="139.5">
+                                    Address
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field3">
+                        <g>
+                            <rect x="112" y="149" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="174.5">
+                                    Phone
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field4">
+                        <g>
+                            <rect x="112" y="184" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="209.5">
+                                    Email
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field5">
+                        <g>
+                            <rect x="112" y="219" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="244.5">
+                                    Subscription_Plan
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field6">
+                        <g>
+                            <rect x="112" y="254" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="279.5">
+                                    Subscription_status
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field7">
+                        <g>
+                            <rect x="112" y="289" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="314.5">
+                                    vat_enabled (bool)
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field8">
+                        <g>
+                            <rect x="112" y="324" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="349.5">
+                                    vat_rate_pct
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Garage_field9">
+                        <g>
+                            <rect x="112" y="359" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="384.5">
+                                    currency
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Department">
+                    <g>
+                        <rect x="48" y="466" width="349" height="184" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Department_title">
+                        <g>
+                            <rect x="48" y="466" width="349" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 347px; height: 1px; padding-top: 488px; margin-left: 49px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Department
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="223" y="494" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Department
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Department_divider1"/>
+                    <g data-cell-id="Department_divider2"/>
+                    <g data-cell-id="Department_vertical"/>
+                    <g data-cell-id="Department_key0">
+                        <g>
+                            <rect x="48" y="510" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="74" y="534.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Department_field0">
+                        <g>
+                            <rect x="112" y="510" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="535.5">
+                                    Dept_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Department_key1">
+                        <g>
+                            <rect x="48" y="545" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="74" y="569.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Department_field1">
+                        <g>
+                            <rect x="112" y="545" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="570.5">
+                                    Garage_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Department_field2">
+                        <g>
+                            <rect x="112" y="580" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="605.5">
+                                    Name
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Department_key3">
+                        <g>
+                            <rect x="48" y="615" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="74" y="639.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Department_field3">
+                        <g>
+                            <rect x="112" y="615" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="640.5">
+                                    hod_user_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Users">
+                    <g>
+                        <rect x="48" y="728" width="349" height="324" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Users_title">
+                        <g>
+                            <rect x="48" y="728" width="349" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 347px; height: 1px; padding-top: 750px; margin-left: 49px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Users
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="223" y="756" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Users
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_divider1"/>
+                    <g data-cell-id="Users_divider2"/>
+                    <g data-cell-id="Users_vertical"/>
+                    <g data-cell-id="Users_key0">
+                        <g>
+                            <rect x="48" y="772" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="74" y="796.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field0">
+                        <g>
+                            <rect x="112" y="772" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="797.5">
+                                    Users_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_key1">
+                        <g>
+                            <rect x="48" y="807" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="74" y="831.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field1">
+                        <g>
+                            <rect x="112" y="807" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="832.5">
+                                    Garage_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_key2">
+                        <g>
+                            <rect x="48" y="842" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="74" y="866.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field2">
+                        <g>
+                            <rect x="112" y="842" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="867.5">
+                                    Dept_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field3">
+                        <g>
+                            <rect x="112" y="877" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="902.5">
+                                    full_name
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field4">
+                        <g>
+                            <rect x="112" y="912" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="937.5">
+                                    password_hash
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field5">
+                        <g>
+                            <rect x="112" y="947" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="972.5">
+                                    email
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field6">
+                        <g>
+                            <rect x="112" y="982" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="1007.5">
+                                    role
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Users_field7">
+                        <g>
+                            <rect x="112" y="1017" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="114" y="1042.5">
+                                    is_active
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Customer">
+                    <g>
+                        <rect x="572" y="0" width="349" height="254" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Customer_title">
+                        <g>
+                            <rect x="572" y="0" width="349" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 347px; height: 1px; padding-top: 22px; margin-left: 573px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Customer
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="747" y="28" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Customer
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_divider1"/>
+                    <g data-cell-id="Customer_divider2"/>
+                    <g data-cell-id="Customer_vertical"/>
+                    <g data-cell-id="Customer_key0">
+                        <g>
+                            <rect x="572" y="44" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="68.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_field0">
+                        <g>
+                            <rect x="636" y="44" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="69.5">
+                                    Customer_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_key1">
+                        <g>
+                            <rect x="572" y="79" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="103.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_field1">
+                        <g>
+                            <rect x="636" y="79" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="104.5">
+                                    Garage_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_field2">
+                        <g>
+                            <rect x="636" y="114" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="139.5">
+                                    full_name
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_field3">
+                        <g>
+                            <rect x="636" y="149" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="174.5">
+                                    phone
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_field4">
+                        <g>
+                            <rect x="636" y="184" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="209.5">
+                                    email
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Customer_field5">
+                        <g>
+                            <rect x="636" y="219" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="244.5">
+                                    password_hash
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Vehicle">
+                    <g>
+                        <rect x="572" y="291" width="349" height="219" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Vehicle_title">
+                        <g>
+                            <rect x="572" y="291" width="349" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 347px; height: 1px; padding-top: 313px; margin-left: 573px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Vehicle
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="747" y="319" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Vehicle
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Vehicle_divider1"/>
+                    <g data-cell-id="Vehicle_divider2"/>
+                    <g data-cell-id="Vehicle_vertical"/>
+                    <g data-cell-id="Vehicle_key0">
+                        <g>
+                            <rect x="572" y="335" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="359.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Vehicle_field0">
+                        <g>
+                            <rect x="636" y="335" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="360.5">
+                                    Vehicle_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Vehicle_key1">
+                        <g>
+                            <rect x="572" y="370" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="394.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Vehicle_field1">
+                        <g>
+                            <rect x="636" y="370" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="395.5">
+                                    Customer_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Vehicle_field2">
+                        <g>
+                            <rect x="636" y="405" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="430.5">
+                                    reg_number
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Vehicle_field3">
+                        <g>
+                            <rect x="636" y="440" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="465.5">
+                                    brand_model_year
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Vehicle_field4">
+                        <g>
+                            <rect x="636" y="475" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="500.5">
+                                    chassis_no
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Job_Card">
+                    <g>
+                        <rect x="572" y="553" width="349" height="394" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Job_Card_title">
+                        <g>
+                            <rect x="572" y="553" width="349" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 347px; height: 1px; padding-top: 575px; margin-left: 573px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Job_Card
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="747" y="581" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Job_Card
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_divider1"/>
+                    <g data-cell-id="Job_Card_divider2"/>
+                    <g data-cell-id="Job_Card_vertical"/>
+                    <g data-cell-id="Job_Card_key0">
+                        <g>
+                            <rect x="572" y="597" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="621.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field0">
+                        <g>
+                            <rect x="636" y="597" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="622.5">
+                                    Job_Card_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_key1">
+                        <g>
+                            <rect x="572" y="632" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="656.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field1">
+                        <g>
+                            <rect x="636" y="632" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="657.5">
+                                    Garage_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_key2">
+                        <g>
+                            <rect x="572" y="667" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="691.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field2">
+                        <g>
+                            <rect x="636" y="667" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="692.5">
+                                    Vehicle_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_key3">
+                        <g>
+                            <rect x="572" y="702" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="726.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field3">
+                        <g>
+                            <rect x="636" y="702" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="727.5">
+                                    created_by_user_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_key4">
+                        <g>
+                            <rect x="572" y="737" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="761.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field4">
+                        <g>
+                            <rect x="636" y="737" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="762.5">
+                                    release_auth_hod_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field5">
+                        <g>
+                            <rect x="636" y="772" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="797.5">
+                                    job_number
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field6">
+                        <g>
+                            <rect x="636" y="807" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="832.5">
+                                    complaint
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field7">
+                        <g>
+                            <rect x="636" y="842" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="867.5">
+                                    reception_notes
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field8">
+                        <g>
+                            <rect x="636" y="877" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="902.5">
+                                    status
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Card_field9">
+                        <g>
+                            <rect x="636" y="912" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="937.5">
+                                    collected_at
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Job_Assignment">
+                    <g>
+                        <rect x="572" y="1019" width="349" height="324" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Job_Assignment_title">
+                        <g>
+                            <rect x="572" y="1019" width="349" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 347px; height: 1px; padding-top: 1041px; margin-left: 573px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Job_Assignment
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="747" y="1047" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Job_Assignment
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_divider1"/>
+                    <g data-cell-id="Job_Assignment_divider2"/>
+                    <g data-cell-id="Job_Assignment_vertical"/>
+                    <g data-cell-id="Job_Assignment_key0">
+                        <g>
+                            <rect x="572" y="1063" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="1087.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field0">
+                        <g>
+                            <rect x="636" y="1063" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1088.5">
+                                    Assignment_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_key1">
+                        <g>
+                            <rect x="572" y="1098" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="1122.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field1">
+                        <g>
+                            <rect x="636" y="1098" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1123.5">
+                                    Job_Card_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_key2">
+                        <g>
+                            <rect x="572" y="1133" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="1157.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field2">
+                        <g>
+                            <rect x="636" y="1133" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1158.5">
+                                    Dept_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_key3">
+                        <g>
+                            <rect x="572" y="1168" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="1192.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field3">
+                        <g>
+                            <rect x="636" y="1168" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1193.5">
+                                    hod_user_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_key4">
+                        <g>
+                            <rect x="572" y="1203" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="598" y="1227.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field4">
+                        <g>
+                            <rect x="636" y="1203" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1228.5">
+                                    technician_user_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field5">
+                        <g>
+                            <rect x="636" y="1238" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1263.5">
+                                    dept_status
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field6">
+                        <g>
+                            <rect x="636" y="1273" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1298.5">
+                                    diagnosis_notes
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Assignment_field7">
+                        <g>
+                            <rect x="636" y="1308" width="283" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="638" y="1333.5">
+                                    signed_off_at
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Estimate">
+                    <g>
+                        <rect x="1095" y="0" width="364" height="254" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Estimate_title">
+                        <g>
+                            <rect x="1095" y="0" width="364" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 362px; height: 1px; padding-top: 22px; margin-left: 1096px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Estimate
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="1277" y="28" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Estimate
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_divider1"/>
+                    <g data-cell-id="Estimate_divider2"/>
+                    <g data-cell-id="Estimate_vertical"/>
+                    <g data-cell-id="Estimate_key0">
+                        <g>
+                            <rect x="1095" y="44" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="68.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_field0">
+                        <g>
+                            <rect x="1159" y="44" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="69.5">
+                                    Estimate_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_key1">
+                        <g>
+                            <rect x="1095" y="79" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="103.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_field1">
+                        <g>
+                            <rect x="1159" y="79" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="104.5">
+                                    Job_Card_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_field2">
+                        <g>
+                            <rect x="1159" y="114" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="139.5">
+                                    payment_policy
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_field3">
+                        <g>
+                            <rect x="1159" y="149" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="174.5">
+                                    total_amount_xaf
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_field4">
+                        <g>
+                            <rect x="1159" y="184" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="209.5">
+                                    approval_status
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Estimate_field5">
+                        <g>
+                            <rect x="1159" y="219" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="244.5">
+                                    decided_at
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Job_Parts">
+                    <g>
+                        <rect x="1095" y="291" width="364" height="324" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Job_Parts_title">
+                        <g>
+                            <rect x="1095" y="291" width="364" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 362px; height: 1px; padding-top: 313px; margin-left: 1096px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Job_Parts
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="1277" y="319" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Job_Parts
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_divider1"/>
+                    <g data-cell-id="Job_Parts_divider2"/>
+                    <g data-cell-id="Job_Parts_vertical"/>
+                    <g data-cell-id="Job_Parts_key0">
+                        <g>
+                            <rect x="1095" y="335" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="359.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field0">
+                        <g>
+                            <rect x="1159" y="335" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="360.5">
+                                    Job_Part_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_key1">
+                        <g>
+                            <rect x="1095" y="370" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="394.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field1">
+                        <g>
+                            <rect x="1159" y="370" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="395.5">
+                                    Job_Card_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_key2">
+                        <g>
+                            <rect x="1095" y="405" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="429.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field2">
+                        <g>
+                            <rect x="1159" y="405" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="430.5">
+                                    added_by_user_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field3">
+                        <g>
+                            <rect x="1159" y="440" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="465.5">
+                                    part_name
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field4">
+                        <g>
+                            <rect x="1159" y="475" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="500.5">
+                                    source_type
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field5">
+                        <g>
+                            <rect x="1159" y="510" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="535.5">
+                                    qty
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field6">
+                        <g>
+                            <rect x="1159" y="545" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="570.5">
+                                    unit_price_xaf
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Job_Parts_field7">
+                        <g>
+                            <rect x="1159" y="580" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="605.5">
+                                    post_billing_flag
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Invoice">
+                    <g>
+                        <rect x="1095" y="640" width="364" height="324" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Invoice_title">
+                        <g>
+                            <rect x="1095" y="640" width="364" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 362px; height: 1px; padding-top: 662px; margin-left: 1096px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Invoice
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="1277" y="668" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Invoice
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_divider1"/>
+                    <g data-cell-id="Invoice_divider2"/>
+                    <g data-cell-id="Invoice_vertical"/>
+                    <g data-cell-id="Invoice_key0">
+                        <g>
+                            <rect x="1095" y="684" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="708.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field0">
+                        <g>
+                            <rect x="1159" y="684" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="709.5">
+                                    Invoice_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_key1">
+                        <g>
+                            <rect x="1095" y="719" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="743.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field1">
+                        <g>
+                            <rect x="1159" y="719" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="744.5">
+                                    Job_Card_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_key2">
+                        <g>
+                            <rect x="1095" y="754" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="778.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field2">
+                        <g>
+                            <rect x="1159" y="754" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="779.5">
+                                    superseded_by_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field3">
+                        <g>
+                            <rect x="1159" y="789" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="814.5">
+                                    invoice_number
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field4">
+                        <g>
+                            <rect x="1159" y="824" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="849.5">
+                                    status
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field5">
+                        <g>
+                            <rect x="1159" y="859" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="884.5">
+                                    total_xaf
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field6">
+                        <g>
+                            <rect x="1159" y="894" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="919.5">
+                                    vat_xaf
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Invoice_field7">
+                        <g>
+                            <rect x="1159" y="929" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="954.5">
+                                    debt_balance_xaf
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="Payment">
+                    <g>
+                        <rect x="1095" y="1004" width="364" height="359" fill="#fafafa" stroke="#111111" stroke-width="1.8" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g data-cell-id="Payment_title">
+                        <g>
+                            <rect x="1095" y="1004" width="364" height="44" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g>
+                                <switch>
+                                    <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 362px; height: 1px; padding-top: 1026px; margin-left: 1096px;">
+                                            <div style="box-sizing: border-box; font-size: 0; text-align: center; color: #000000; ">
+                                                <div style="display: inline-block; font-size: 20px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                    Payment
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </foreignObject>
+                                    <text x="1277" y="1032" fill="#000000" font-family="Helvetica" font-size="20px" text-anchor="middle" style="fill: var(--ge-adaptive-fg, #000000);">
+                                        Payment
+                                    </text>
+                                </switch>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_divider1"/>
+                    <g data-cell-id="Payment_divider2"/>
+                    <g data-cell-id="Payment_vertical"/>
+                    <g data-cell-id="Payment_key0">
+                        <g>
+                            <rect x="1095" y="1048" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="1072.5">
+                                    PK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field0">
+                        <g>
+                            <rect x="1159" y="1048" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-decoration="underline" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1073.5">
+                                    Payment_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_key1">
+                        <g>
+                            <rect x="1095" y="1083" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="1107.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field1">
+                        <g>
+                            <rect x="1159" y="1083" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1108.5">
+                                    Invoice_ID
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_key2">
+                        <g>
+                            <rect x="1095" y="1118" width="52" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="middle" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1121" y="1142.5">
+                                    FK
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field2">
+                        <g>
+                            <rect x="1159" y="1118" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1143.5">
+                                    collected_by_user_id
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field3">
+                        <g>
+                            <rect x="1159" y="1153" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1178.5">
+                                    method
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field4">
+                        <g>
+                            <rect x="1159" y="1188" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1213.5">
+                                    txn_ref
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field5">
+                        <g>
+                            <rect x="1159" y="1223" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1248.5">
+                                    amount_xaf
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field6">
+                        <g>
+                            <rect x="1159" y="1258" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1283.5">
+                                    stamp_duty_xaf
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field7">
+                        <g>
+                            <rect x="1159" y="1293" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1318.5">
+                                    receipt_no
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                    <g data-cell-id="Payment_field8">
+                        <g>
+                            <rect x="1159" y="1328" width="298" height="35" fill="none" stroke="none" pointer-events="all"/>
+                        </g>
+                        <g>
+                            <g fill="#000000" font-family="Helvetica" text-anchor="start" font-size="18px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                <text x="1161" y="1353.5">
+                                    paid_at
+                                </text>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+                <g data-cell-id="note">
+                    <g transform="translate(0.5,0.5)">
+                        <path d="M 48 1106 L 377 1106 L 397 1126 L 397 1302 L 48 1302 L 48 1106 Z" fill="#fafafa" stroke="#111111" stroke-miterlimit="10" pointer-events="all" style="fill: light-dark(rgb(250, 250, 250), rgb(22, 22, 22)); stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                        <path d="M 377 1106 L 377 1126 L 397 1126" fill="none" stroke="#111111" stroke-miterlimit="10" pointer-events="all" style="stroke: light-dark(rgb(17, 17, 17), rgb(223, 223, 223));"/>
+                    </g>
+                    <g>
+                        <g>
+                            <switch>
+                                <foreignObject style="overflow: visible; text-align: left;" pointer-events="none" width="100%" height="100%" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
+                                    <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: unsafe center; justify-content: unsafe flex-start; width: 333px; height: 1px; padding-top: 1204px; margin-left: 64px;">
+                                        <div style="box-sizing: border-box; font-size: 0; text-align: left; color: #000000; ">
+                                            <div style="display: inline-block; font-size: 16px; font-family: Helvetica; color: var(--ge-adaptive-fg, #000000); line-height: 1.2; pointer-events: all; white-space: normal; word-wrap: normal; ">
+                                                Note:
+                                                <br/>
+                                                Offline sync queue &amp; audit logs are
+                                                <br/>
+                                                omitted here for clarity. Single-site
+                                                <br/>
+                                                garage (no branches table).
+                                                <div>
+                                                    <br/>
+                                                </div>
+                                                <div>
+                                                    please also, the owner and Hod should share the right to authorize caar release
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </foreignObject>
+                                <text x="64" y="1152" fill="#000000" font-family="Helvetica" font-size="16px" style="fill: var(--ge-adaptive-fg, #000000);">
+                                    <tspan x="64" y="1152">
+                                        Note:
+                                    </tspan>
+                                    <tspan x="64" y="1171">
+                                        Offline sync queue &amp; audit logs are
+                                    </tspan>
+                                    <tspan x="64" y="1190">
+                                        omitted here for clarity. Single-site
+                                    </tspan>
+                                    <tspan x="64" y="1209">
+                                        garage (no branches table).
+                                    </tspan>
+                                    <tspan x="64" y="1228"></tspan>
+                                    <tspan x="64" y="1247">
+                                        please also, the owner and Hod should share
+                                    </tspan>
+                                    <tspan x="64" y="1266">
+                                        the right to authorize caar release
+                                    </tspan>
+                                </text>
+                            </switch>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+    <switch>
+        <g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/>
+        <a transform="translate(0,-5)" xlink:href="https://www.drawio.com/doc/faq/svg-export-text-problems" target="_blank">
+            <text text-anchor="middle" font-size="10px" x="50%" y="100%">
+                Text is not SVG - cannot display
+            </text>
+        </a>
+    </switch>
+</svg>
