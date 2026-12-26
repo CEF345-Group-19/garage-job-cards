@@ -5,22 +5,21 @@ import { pool } from './pool.js';
 const migrationsDirectory = fileURLToPath(new URL('./migrations/', import.meta.url));
 
 async function runMigrations() {
-  const connection = await pool.getConnection();
+  const client = await pool.connect();
 
   try {
     const createMigrationsTable = [
       'CREATE TABLE IF NOT EXISTS schema_migrations (',
-      'migration_id VARCHAR(120) NOT NULL,',
-      'applied_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),',
-      'PRIMARY KEY (migration_id)',
-      ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+      'migration_id VARCHAR(120) PRIMARY KEY,',
+      'applied_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP',
+      ')',
     ].join(' ');
-    await connection.query(createMigrationsTable);
+    await client.query(createMigrationsTable);
 
-    const [appliedRows] = await connection.query(
+    const result = await client.query(
       'SELECT migration_id FROM schema_migrations',
     );
-    const applied = new Set(appliedRows.map((row) => row.migration_id));
+    const applied = new Set(result.rows.map((row) => row.migration_id));
     const files = (await readdir(migrationsDirectory))
       .filter((name) => name.endsWith('.sql'))
       .sort();
@@ -49,18 +48,24 @@ async function runMigrations() {
       }
 
       console.log('Applying migration ' + migrationId);
-      for (const statement of statements) {
-        await connection.query(statement);
+      await client.query('BEGIN');
+      try {
+        for (const statement of statements) {
+          await client.query(statement);
+        }
+        await client.query(
+          'INSERT INTO schema_migrations (migration_id) VALUES ($1)',
+          [migrationId],
+        );
+        await client.query('COMMIT');
+      } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
       }
-
-      await connection.execute(
-        'INSERT INTO schema_migrations (migration_id) VALUES (?)',
-        [migrationId],
-      );
       console.log('Applied migration ' + migrationId);
     }
   } finally {
-    connection.release();
+    client.release();
   }
 }
 
@@ -72,5 +77,3 @@ try {
 } finally {
   await pool.end();
 }
-
-
