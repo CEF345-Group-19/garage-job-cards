@@ -1,5 +1,7 @@
 import express from 'express';
 import healthRouter from './routes/health.js';
+import customersRouter from './routes/customers.js';
+import vehiclesRouter from './routes/vehicles.js';
 
 const app = express();
 
@@ -7,6 +9,8 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '1mb' }));
 
 app.use('/api/v1/health', healthRouter);
+app.use('/api/v1/customers', customersRouter);
+app.use('/api/v1/vehicles', vehiclesRouter);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -41,3 +45,4 @@ app.use((error, req, res, next) => {
 });
 
 export default app;
+

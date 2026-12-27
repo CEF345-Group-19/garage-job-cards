@@ -33,3 +33,18 @@ Tenant-owned tables carry garage_id. Composite foreign keys keep branches, custo
 Money amounts are stored as whole XAF values. VAT settings are stored per garage. Part and labour entries are line records; stock inventory is outside this MVP schema.
 
 Stable public UUIDs and sync_mutations.client_mutation_id support idempotent synchronization; the actual offline queue remains on the staff device.
+
+## Customer and vehicle API routes
+
+The current customer and vehicle routes are mounted under `/api/v1`. They are limited to the signed-in user's garage and allow the `garage_admin` and `secretary` roles. They expect the authentication layer to set `req.user` with `{ garageId, role }`; authentication is not implemented in this skeleton yet, so these routes return `401` until that middleware is connected.
+
+- `GET /api/v1/customers?search=&limit=25&offset=0` — list/search customers by name or phone
+- `POST /api/v1/customers` — create a customer (`full_name`, `phone_number`, optional `email`, `alternative_phone`)
+- `GET /api/v1/customers/:customerId` and `PATCH /api/v1/customers/:customerId` — read/update customer details
+- `GET /api/v1/customers/:customerId/vehicles` — list a customer's vehicles
+- `POST /api/v1/customers/:customerId/vehicles` — register a vehicle (`registration_number`, `brand`, `model`; optional chassis, engine, and year)
+- `GET /api/v1/vehicles?registrationNumber=&limit=25&offset=0` — list/search vehicles by registration
+- `GET /api/v1/vehicles/:vehicleId` and `PATCH /api/v1/vehicles/:vehicleId` — read/update vehicle details
+- `GET /api/v1/vehicles/:vehicleId/service-history` — list the vehicle's job cards
+
+All list endpoints accept `limit` from 1 to 100 and a non-negative `offset`. Customer and vehicle records are not deleted by these routes so service history can remain connected.
