@@ -5,6 +5,7 @@ import customersRouter from './routes/customers.js';
 import vehiclesRouter from './routes/vehicles.js';
 import estimatesRouter from './routes/estimates.js';
 import jobCardsRouter from './routes/jobCards.js';
+import usersRouter from './routes/users.js';
 import { authenticateRequest } from './middleware/authenticate.js';
 
 const app = express();
@@ -19,6 +20,7 @@ app.use('/api/v1/customers', customersRouter);
 app.use('/api/v1/vehicles', vehiclesRouter);
 app.use('/api/v1/estimates', estimatesRouter);
 app.use('/api/v1/job-cards', jobCardsRouter);
+app.use('/api/v1/users', usersRouter);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -53,5 +55,6 @@ app.use((error, req, res, next) => {
 });
 
 export default app;
+
 
 

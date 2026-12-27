@@ -76,3 +76,11 @@ Garage administrators and secretaries can see all estimate prices and totals. Me
 - `POST /api/v1/job-cards/:jobCardId/move-back` — garage administrator moves a job one stage back using `{ "target_status": "diagnosing", "reason": "..." }`
 
 Run `npm run db:migrate` from this folder to create the status-change history table before using this endpoint.
+
+## Owner password reset
+
+Only a garage administrator can reset passwords for a secretary, mechanic, or customer account in the same garage. The owner supplies a new password; the API stores a scrypt hash and revokes all of that user's active sessions. The password is never returned by the API.
+
+- `POST /api/v1/users/:userId/password-reset` — body: `{ "new_password": "..." }`
+
+The new password must contain at least 8 characters. The reset endpoint does not change another garage's users or other garage administrator accounts.
