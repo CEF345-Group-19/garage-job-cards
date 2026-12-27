@@ -66,3 +66,13 @@ Garage admins, secretaries, and mechanics can create draft estimates for job car
 - `POST /api/v1/estimates/:estimateId/decision` — customer submits `{ "decision": "approved" }` or `{ "decision": "rejected", "customer_note": "..." }`
 
 Each estimate line contains `line_type` (`part` or `labour`), `description`, positive `quantity` (up to two decimals), and whole-number `unit_price_xaf`. Only draft estimates can be sent, and only estimates waiting for approval can receive a customer decision. Revisions are created as new estimate versions.
+
+## Approval rules
+
+These routes follow the approval rules in the SRS: estimate decisions are limited to the linked customer and are timestamped; rejection cancels the job card; approval allows the job to move to `in_progress`; adding a new estimate version after approval returns the job to `waiting_for_approval`; and a garage administrator can move a job card back exactly one stage by giving a reason. That reason and both status values are recorded in `job_card_status_changes`.
+
+Garage administrators and secretaries can see all estimate prices and totals. Mechanics receive only their own estimate lines and never receive estimate totals. Customers do not receive draft estimates and can see only estimates for their own job cards.
+
+- `POST /api/v1/job-cards/:jobCardId/move-back` — garage administrator moves a job one stage back using `{ "target_status": "diagnosing", "reason": "..." }`
+
+Run `npm run db:migrate` from this folder to create the status-change history table before using this endpoint.

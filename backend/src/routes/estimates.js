@@ -79,10 +79,25 @@ const estimateProjection = `
   e.subtotal_xaf, e.discount_xaf, e.vat_amount_xaf, e.total_amount_xaf, e.sent_at, e.created_at, e.updated_at,
   COALESCE((SELECT jsonb_agg(jsonb_build_object(
     'id', el.id, 'line_type', el.line_type, 'description', el.description, 'quantity', el.quantity,
-    'unit_price_xaf', el.unit_price_xaf, 'line_total_xaf', el.line_total_xaf, 'created_at', el.created_at
+    'unit_price_xaf', el.unit_price_xaf, 'line_total_xaf', el.line_total_xaf, 'created_at', el.created_at, 'entered_by_user_id', el.entered_by_user_id
   ) ORDER BY el.id) FROM estimate_lines el WHERE el.garage_id = e.garage_id AND el.estimate_id = e.id), '[]'::jsonb) AS lines,
   (SELECT jsonb_build_object('decision', d.decision, 'customer_note', d.customer_note, 'decided_at', d.decided_at)
    FROM estimate_decisions d WHERE d.garage_id = e.garage_id AND d.estimate_id = e.id) AS customer_decision`;
+
+function presentEstimate(row, user) {
+  const estimate = { ...row };
+  const mechanic = user.role === 'mechanic';
+  estimate.lines = (estimate.lines ?? [])
+    .filter((line) => !mechanic || String(line.entered_by_user_id) === String(user.id))
+    .map(({ entered_by_user_id, ...line }) => line);
+  if (mechanic) {
+    delete estimate.subtotal_xaf;
+    delete estimate.discount_xaf;
+    delete estimate.vat_amount_xaf;
+    delete estimate.total_amount_xaf;
+  }
+  return estimate;
+}
 
 router.get('/job-cards/:jobCardId', requireAuthenticatedUser, async (req, res, next) => {
   const jobCardId = parseId(req.params.jobCardId);
@@ -90,7 +105,7 @@ router.get('/job-cards/:jobCardId', requireAuthenticatedUser, async (req, res, n
   if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
   if (!paging) return badRequest(res, 'limit must be 1–100 and offset must be a non-negative integer.');
   if (!canReadCustomerRecords(req.user)) return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'You do not have permission to view estimates.' } });
-  const customerClause = isGarageStaff(req.user) ? '' : ' AND j.customer_id = $3';
+  const customerClause = isGarageStaff(req.user) ? '' : " AND j.customer_id = $3 AND e.status <> 'draft'";
   const values = isGarageStaff(req.user)
     ? [jobCardId, req.user.garageId, paging.limit, paging.offset]
     : [jobCardId, req.user.garageId, req.user.customerId, paging.limit, paging.offset];
@@ -103,7 +118,7 @@ router.get('/job-cards/:jobCardId', requireAuthenticatedUser, async (req, res, n
        ORDER BY e.version_number DESC LIMIT $${limitIndex} OFFSET $${offsetIndex}`,
       values,
     );
-    return res.json({ data: result.rows, pagination: paging });
+    return res.json({ data: result.rows.map((row) => presentEstimate(row, req.user)), pagination: paging });
   } catch (error) { return next(error); }
 });
 
@@ -117,13 +132,20 @@ router.post('/job-cards/:jobCardId', requireAuthenticatedUser, async (req, res, 
   try {
     const created = await runTransaction(async (client) => {
       const job = await client.query(
-        `SELECT j.id, j.job_number, j.customer_id, g.vat_enabled, g.vat_rate
+        `SELECT j.id, j.job_number, j.customer_id, j.status, g.vat_enabled, g.vat_rate
          FROM job_cards j JOIN garages g ON g.id = j.garage_id
          WHERE j.id = $1 AND j.garage_id = $2 FOR UPDATE OF j`,
         [jobCardId, req.user.garageId],
       );
       if (!job.rowCount) return null;
       const jobRow = job.rows[0];
+      if (jobRow.status === 'cancelled') return { cancelled: true };
+      const previousResult = await client.query(
+        'SELECT id, status FROM estimates WHERE garage_id = $1 AND job_card_id = $2 ORDER BY version_number DESC LIMIT 1',
+        [req.user.garageId, jobCardId],
+      );
+      const previous = previousResult.rows[0] ?? null;
+      if (previous?.status === 'waiting_for_approval') return { pending: true };
       const version = await client.query('SELECT COALESCE(MAX(version_number), 0) + 1 AS next_version FROM estimates WHERE garage_id = $1 AND job_card_id = $2', [req.user.garageId, jobCardId]);
       const { vat, total } = totalsFor(subtotal, discount, jobRow.vat_enabled, jobRow.vat_rate);
       const inserted = await client.query(
@@ -132,6 +154,12 @@ router.post('/job-cards/:jobCardId', requireAuthenticatedUser, async (req, res, 
         [req.user.garageId, jobCardId, req.user.id, randomUUID(), version.rows[0].next_version, String(subtotal), String(discount), String(vat), String(total)],
       );
       const estimateId = inserted.rows[0].id;
+      if (previous?.status === 'approved') {
+        await client.query("UPDATE estimates SET status = 'superseded', updated_at = CURRENT_TIMESTAMP WHERE garage_id = $1 AND id = $2", [req.user.garageId, previous.id]);
+      }
+      if (previous?.status === 'approved' || jobRow.status === 'in_progress') {
+        await client.query("UPDATE job_cards SET status = 'waiting_for_approval', updated_at = CURRENT_TIMESTAMP WHERE garage_id = $1 AND id = $2", [req.user.garageId, jobCardId]);
+      }
       for (const line of lines) {
         await client.query(
           `INSERT INTO estimate_lines (garage_id, estimate_id, entered_by_user_id, line_type, description, quantity, unit_price_xaf, line_total_xaf)
@@ -140,10 +168,12 @@ router.post('/job-cards/:jobCardId', requireAuthenticatedUser, async (req, res, 
         );
       }
       const result = await client.query(`SELECT ${estimateProjection} FROM estimates e JOIN job_cards j ON j.garage_id = e.garage_id AND j.id = e.job_card_id WHERE e.garage_id = $1 AND e.id = $2`, [req.user.garageId, estimateId]);
-      return result.rows[0];
+      return { estimate: result.rows[0] };
     });
     if (!created) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
-    return res.status(201).json({ data: created });
+    if (created.cancelled) return res.status(409).json({ error: { code: 'JOB_CANCELLED', message: 'An estimate cannot be added to a cancelled job card.' } });
+    if (created.pending) return res.status(409).json({ error: { code: 'APPROVAL_PENDING', message: 'Decide the pending estimate before creating another version.' } });
+    return res.status(201).json({ data: presentEstimate(created.estimate, req.user) });
   } catch (error) { return next(error); }
 });
 
@@ -151,7 +181,7 @@ router.get('/:estimateId', requireAuthenticatedUser, async (req, res, next) => {
   const estimateId = parseId(req.params.estimateId);
   if (!estimateId) return badRequest(res, 'estimateId must be a positive integer.');
   if (!canReadCustomerRecords(req.user)) return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'You do not have permission to view estimates.' } });
-  const customerClause = isGarageStaff(req.user) ? '' : ' AND j.customer_id = $3';
+  const customerClause = isGarageStaff(req.user) ? '' : " AND j.customer_id = $3 AND e.status <> 'draft'";
   const values = isGarageStaff(req.user) ? [estimateId, req.user.garageId] : [estimateId, req.user.garageId, req.user.customerId];
   try {
     const result = await pool.query(
@@ -160,7 +190,7 @@ router.get('/:estimateId', requireAuthenticatedUser, async (req, res, next) => {
       values,
     );
     if (!result.rowCount) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Estimate not found.' } });
-    return res.json({ data: result.rows[0] });
+    return res.json({ data: presentEstimate(result.rows[0], req.user) });
   } catch (error) { return next(error); }
 });
 
@@ -224,6 +254,8 @@ router.post('/:estimateId/decision', requireAuthenticatedUser, async (req, res, 
       await client.query('UPDATE estimates SET status = $3, updated_at = CURRENT_TIMESTAMP WHERE garage_id = $1 AND id = $2', [req.user.garageId, estimateId, decision]);
       if (decision === 'approved') {
         await client.query("UPDATE job_cards SET status = 'in_progress', updated_at = CURRENT_TIMESTAMP WHERE garage_id = $1 AND id = $2 AND status = 'waiting_for_approval'", [req.user.garageId, estimate.job_card_id]);
+      } else {
+        await client.query("UPDATE job_cards SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE garage_id = $1 AND id = $2", [req.user.garageId, estimate.job_card_id]);
       }
       await client.query(
         `INSERT INTO notifications (garage_id, recipient_user_id, notification_type, payload)
