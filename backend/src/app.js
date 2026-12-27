@@ -3,6 +3,7 @@ import healthRouter from './routes/health.js';
 import authRouter from './routes/auth.js';
 import customersRouter from './routes/customers.js';
 import vehiclesRouter from './routes/vehicles.js';
+import estimatesRouter from './routes/estimates.js';
 import { authenticateRequest } from './middleware/authenticate.js';
 
 const app = express();
@@ -15,6 +16,7 @@ app.use(authenticateRequest);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/customers', customersRouter);
 app.use('/api/v1/vehicles', vehiclesRouter);
+app.use('/api/v1/estimates', estimatesRouter);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -49,3 +51,4 @@ app.use((error, req, res, next) => {
 });
 
 export default app;
+

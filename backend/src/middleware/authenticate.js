@@ -21,7 +21,7 @@ export async function authenticateRequest(req, res, next) {
   const tokenHash = hashAccessToken(match[1]);
   try {
     const result = await pool.query(
-      `SELECT u.id, u.public_id, u.garage_id, u.branch_id, u.customer_id, u.role, u.full_name, u.email
+      `SELECT u.id, u.public_id AS "publicId", u.garage_id AS "garageId", u.branch_id AS "branchId", u.customer_id AS "customerId", u.role, u.full_name AS "fullName", u.email
        FROM auth_sessions s
        JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > CURRENT_TIMESTAMP AND u.is_active = TRUE`,
@@ -44,3 +44,4 @@ export function requireAuthenticatedUser(req, res, next) {
   }
   return next();
 }
+

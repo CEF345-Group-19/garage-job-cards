@@ -13,7 +13,7 @@ router.post('/login', async (req, res, next) => {
   }
   try {
     const result = await pool.query(
-      `SELECT id, public_id, garage_id, branch_id, customer_id, role, full_name, email, password_hash
+      `SELECT id, public_id AS "publicId", garage_id AS "garageId", branch_id AS "branchId", customer_id AS "customerId", role, full_name AS "fullName", email, password_hash
        FROM users WHERE LOWER(email) = LOWER($1) AND is_active = TRUE`,
       [email.trim()],
     );
@@ -54,4 +54,5 @@ router.post('/logout', requireAuthenticatedUser, async (req, res, next) => {
 });
 
 export default router;
+
 

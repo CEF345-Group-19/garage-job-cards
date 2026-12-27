@@ -54,3 +54,15 @@ The customer and vehicle routes allow `garage_admin` and `secretary` roles and a
 - `GET /api/v1/vehicles/:vehicleId/service-history` — list the vehicle's job cards
 
 All list endpoints accept `limit` from 1 to 100 and a non-negative `offset`. Customer and vehicle records are not deleted by these routes so service history can remain connected.
+
+## Estimate approval API
+
+Garage admins, secretaries, and mechanics can create draft estimates for job cards in their garage. Prices and totals are calculated by the API from the line items and the garage VAT settings; the client cannot set the subtotal, tax, or total. Staff can send a draft for customer approval. A customer account linked to the job card can approve or reject an estimate while it is waiting for approval. Decisions are recorded and staff notifications are created.
+
+- `POST /api/v1/estimates/job-cards/:jobCardId` — create a draft estimate with `lines` and optional `discount_xaf`
+- `GET /api/v1/estimates/job-cards/:jobCardId` — list estimate versions visible to the garage staff or linked customer
+- `GET /api/v1/estimates/:estimateId` — view an estimate and its lines
+- `POST /api/v1/estimates/:estimateId/send` — send a draft for approval
+- `POST /api/v1/estimates/:estimateId/decision` — customer submits `{ "decision": "approved" }` or `{ "decision": "rejected", "customer_note": "..." }`
+
+Each estimate line contains `line_type` (`part` or `labour`), `description`, positive `quantity` (up to two decimals), and whole-number `unit_price_xaf`. Only draft estimates can be sent, and only estimates waiting for approval can receive a customer decision. Revisions are created as new estimate versions.
