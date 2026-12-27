@@ -65,3 +65,27 @@ router.post('/:jobCardId/move-back', requireAuthenticatedUser, async (req, res, 
 });
 
 export default router;
+
+router.get('/:jobCardId/reception', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!['garage_admin', 'secretary'].includes(req.user.role) || !req.user.garageId) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage administrator or secretary permission is required.' } });
+  }
+  try {
+    const result = await pool.query(
+      `SELECT vr.id, vr.job_card_id, vr.received_at, vr.visible_damage, vr.available_accessories,
+              u.id AS received_by_user_id, u.full_name AS received_by_name
+       FROM vehicle_receptions vr
+       JOIN job_cards j ON j.garage_id = vr.garage_id AND j.id = vr.job_card_id
+       JOIN users u ON u.garage_id = vr.garage_id AND u.id = vr.received_by_user_id
+       WHERE vr.garage_id = $1 AND vr.job_card_id = $2`,
+      [req.user.garageId, jobCardId],
+    );
+    if (!result.rowCount) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Vehicle reception record not found.' } });
+    return res.json({ data: result.rows[0] });
+  } catch (error) { return next(error); }
+});
+
+export default router;
+

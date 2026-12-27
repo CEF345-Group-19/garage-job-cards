@@ -84,3 +84,17 @@ Only a garage administrator can reset passwords for a secretary, mechanic, or cu
 - `POST /api/v1/users/:userId/password-reset` — body: `{ "new_password": "..." }`
 
 The new password must contain at least 8 characters. The reset endpoint does not change another garage's users or other garage administrator accounts.
+
+## Customer service requests and vehicle reception
+
+Customers can request service for a vehicle already registered to their own account. The request stays pending until a garage administrator or secretary reviews it. Accepting a request creates a job card in `received` status, records mileage and fuel from the request, and creates a vehicle reception record with the current time, the receiving staff member, visible damage, and available accessories. Photos remain optional and are not uploaded by these routes.
+
+- `POST /api/v1/job-requests` — customer submits `vehicle_id`, `customer_complaint`, and optional `mileage_km` and `fuel_level_percent`
+- `GET /api/v1/job-requests` — customer sees own requests; garage staff see requests for their garage; optional `status` filter
+- `GET /api/v1/job-requests/:requestId` — view a request within the same customer or garage boundary
+- `POST /api/v1/job-requests/:requestId/accept` — staff accepts and creates the job card and reception record; optional body fields are `visible_damage`, `available_accessories`, and `expected_completion_at`
+- `POST /api/v1/job-requests/:requestId/reject` — staff rejects a pending request with an optional `review_note`
+- `GET /api/v1/job-cards/:jobCardId/reception` — garage administrator or secretary views recorded reception details
+
+Run `npm run db:migrate` from this folder to create the customer request table before using these routes.
+
