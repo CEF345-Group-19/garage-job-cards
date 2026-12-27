@@ -1,6 +1,6 @@
 # GARCARD backend skeleton
 
-This folder contains the Express API skeleton and PostgreSQL schema migrations for GARCARD. The separate backend folder at the repository root is not modified by these files.
+This folder contains the Express API and PostgreSQL schema migrations for GARCARD. The separate backend folder at the repository root is not modified by these files.
 
 ## Requirements
 
@@ -9,14 +9,14 @@ This folder contains the Express API skeleton and PostgreSQL schema migrations f
 
 ## Configure
 
-Copy .env.example to .env in this folder. Create a development database and account in PostgreSQL, for example:
+Copy `.env.example` to `.env` in this folder. Create a development database and account in PostgreSQL, for example:
 
     CREATE DATABASE garcard_dev;
     CREATE USER garcard_app WITH PASSWORD 'choose-a-local-password';
     GRANT ALL PRIVILEGES ON DATABASE garcard_dev TO garcard_app;
     GRANT ALL PRIVILEGES ON SCHEMA public TO garcard_app;
 
-Run the schema grant while connected to garcard_dev. Set DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, and DB_NAME in .env. Keep .env private.
+Run the schema grant while connected to `garcard_dev`. Set DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, and DB_NAME in `.env`. Keep `.env` private.
 
 ## Install and run migrations
 
@@ -24,19 +24,25 @@ Run the schema grant while connected to garcard_dev. Set DB_HOST, DB_PORT, DB_US
     npm run db:migrate
     npm run dev
 
-The runner applies numbered SQL files in src/db/migrations and records completed files in schema_migrations. Each migration is run in a PostgreSQL transaction. Do not edit an applied migration; add a new numbered file for later changes.
+The runner applies numbered SQL files in `src/db/migrations` and records completed files in `schema_migrations`. Each migration is run in a PostgreSQL transaction. Do not edit an applied migration; add a new numbered file for later changes.
 
 ## Initial schema notes
 
-Tenant-owned tables carry garage_id. Composite foreign keys keep branches, customers, vehicles, and users tied to the same garage. The API must still scope every query by the authenticated user's garage and enforce role permissions.
+Tenant-owned tables carry `garage_id`. Composite foreign keys keep branches, customers, vehicles, and users tied to the same garage. The API scopes each customer and vehicle query to the authenticated user's garage and enforces staff roles.
 
 Money amounts are stored as whole XAF values. VAT settings are stored per garage. Part and labour entries are line records; stock inventory is outside this MVP schema.
 
-Stable public UUIDs and sync_mutations.client_mutation_id support idempotent synchronization; the actual offline queue remains on the staff device.
+Stable public UUIDs and `sync_mutations.client_mutation_id` support idempotent synchronization; the actual offline queue remains on the staff device.
+
+## Authentication
+
+`POST /api/v1/auth/login` verifies an active user's email and password and returns a random bearer access token. Passwords are verified against scrypt hashes; session tokens are stored only as SHA-256 hashes in `auth_sessions`. Tokens expire after seven days. Send the token as `Authorization: Bearer <accessToken>` on protected requests. `GET /api/v1/auth/me` returns the authenticated user, and `POST /api/v1/auth/logout` revokes the current token.
+
+The login route uses existing rows in `users`; account creation and password reset are separate workflows. Password hashes must be generated with the exported `hashPassword` function in `src/auth/credentials.js` when an account creation workflow is added. Never store plaintext passwords or access tokens in the database.
 
 ## Customer and vehicle API routes
 
-The current customer and vehicle routes are mounted under `/api/v1`. They are limited to the signed-in user's garage and allow the `garage_admin` and `secretary` roles. They expect the authentication layer to set `req.user` with `{ garageId, role }`; authentication is not implemented in this skeleton yet, so these routes return `401` until that middleware is connected.
+The customer and vehicle routes allow `garage_admin` and `secretary` roles and automatically scope records to the authenticated user's garage.
 
 - `GET /api/v1/customers?search=&limit=25&offset=0` — list/search customers by name or phone
 - `POST /api/v1/customers` — create a customer (`full_name`, `phone_number`, optional `email`, `alternative_phone`)
