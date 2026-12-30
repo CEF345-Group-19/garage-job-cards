@@ -89,6 +89,147 @@ router.post('/', requireAuthenticatedUser, async (req, res, next) => {
   }
 });
 
+
+router.post('/:jobCardId/assignments', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  const mechanicId = parseId(String(req.body?.mechanic_user_id ?? ''));
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!mechanicId) return badRequest(res, 'mechanic_user_id must be a positive integer.');
+  if (!['garage_admin', 'secretary'].includes(req.user.role) || !req.user.garageId) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage administrator or secretary permission is required to assign a mechanic.' } });
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const card = await client.query(
+      'SELECT id, status FROM job_cards WHERE garage_id = $1 AND id = $2 FOR UPDATE',
+      [req.user.garageId, jobCardId],
+    );
+    if (!card.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    }
+    if (['collected', 'cancelled'].includes(card.rows[0].status)) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: { code: 'JOB_CARD_CLOSED', message: 'A collected or cancelled job card cannot be assigned.' } });
+    }
+    const mechanic = await client.query(
+      "SELECT id, full_name FROM users WHERE garage_id = $1 AND id = $2 AND role = 'mechanic' AND is_active = TRUE",
+      [req.user.garageId, mechanicId],
+    );
+    if (!mechanic.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: { code: 'MECHANIC_NOT_FOUND', message: 'Active mechanic not found in this garage.' } });
+    }
+
+    const current = await client.query(
+      'SELECT id, mechanic_user_id FROM job_card_assignments WHERE garage_id = $1 AND job_card_id = $2 AND released_at IS NULL FOR UPDATE',
+      [req.user.garageId, jobCardId],
+    );
+    if (current.rows[0] && String(current.rows[0].mechanic_user_id) === String(mechanicId)) {
+      const unchanged = await client.query(
+        `SELECT a.id, a.job_card_id, a.mechanic_user_id, u.full_name AS mechanic_name, a.assigned_by_user_id, a.assigned_at
+         FROM job_card_assignments a JOIN users u ON u.garage_id = a.garage_id AND u.id = a.mechanic_user_id
+         WHERE a.id = $1`,
+        [current.rows[0].id],
+      );
+      await client.query('COMMIT');
+      return res.json({ data: unchanged.rows[0] });
+    }
+    if (current.rowCount) {
+      await client.query(
+        "UPDATE job_card_assignments SET released_at = CURRENT_TIMESTAMP, release_reason = 'Reassigned to another mechanic' WHERE garage_id = $1 AND job_card_id = $2 AND released_at IS NULL",
+        [req.user.garageId, jobCardId],
+      );
+    }
+    const assigned = await client.query(
+      `INSERT INTO job_card_assignments (garage_id, job_card_id, mechanic_user_id, assigned_by_user_id)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, job_card_id, mechanic_user_id, assigned_by_user_id, assigned_at`,
+      [req.user.garageId, jobCardId, mechanicId, req.user.id],
+    );
+    await client.query('COMMIT');
+    return res.status(201).json({ data: { ...assigned.rows[0], mechanic_name: mechanic.rows[0].full_name } });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    return next(error);
+  } finally {
+    client.release();
+  }
+});
+
+router.patch('/:jobCardId/status', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!req.user.garageId || !['garage_admin', 'secretary', 'mechanic'].includes(req.user.role)) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage staff permission is required to advance a job card.' } });
+  }
+  const targetStatus = req.body?.target_status;
+  if (typeof targetStatus !== 'string' || !stages.includes(targetStatus) || targetStatus === 'collected') {
+    return badRequest(res, 'target_status must be a valid next stage. Use the collection workflow to mark a card collected.');
+  }
+  const reason = req.body?.reason;
+  if (reason !== undefined && (typeof reason !== 'string' || !reason.trim() || reason.trim().length > 1000)) {
+    return badRequest(res, 'reason must be text with 1 to 1000 characters when provided.');
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const current = await client.query(
+      'SELECT status FROM job_cards WHERE garage_id = $1 AND id = $2 FOR UPDATE',
+      [req.user.garageId, jobCardId],
+    );
+    if (!current.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    }
+    if (req.user.role === 'mechanic') {
+      const assignment = await client.query(
+        'SELECT 1 FROM job_card_assignments WHERE garage_id = $1 AND job_card_id = $2 AND mechanic_user_id = $3 AND released_at IS NULL',
+        [req.user.garageId, jobCardId, req.user.id],
+      );
+      if (!assignment.rowCount) {
+        await client.query('ROLLBACK');
+        return res.status(403).json({ error: { code: 'NOT_ASSIGNED', message: 'Only the assigned mechanic can advance this job card.' } });
+      }
+    }
+    const previousStatus = current.rows[0].status;
+    const previousIndex = stages.indexOf(previousStatus);
+    const targetIndex = stages.indexOf(targetStatus);
+    if (previousIndex < 0 || targetIndex !== previousIndex + 1 || previousStatus === 'collected') {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: { code: 'INVALID_STAGE_MOVE', message: 'A job card can only advance exactly one stage at a time.' } });
+    }
+    if (targetStatus === 'in_progress') {
+      const latestEstimate = await client.query(
+        'SELECT status FROM estimates WHERE garage_id = $1 AND job_card_id = $2 ORDER BY version_number DESC LIMIT 1',
+        [req.user.garageId, jobCardId],
+      );
+      if (latestEstimate.rows[0]?.status !== 'approved') {
+        await client.query('ROLLBACK');
+        return res.status(409).json({ error: { code: 'APPROVAL_REQUIRED', message: 'The latest estimate must be approved before work can start.' } });
+      }
+    }
+    const changed = await client.query(
+      'UPDATE job_cards SET status = $3, updated_at = CURRENT_TIMESTAMP WHERE garage_id = $1 AND id = $2 RETURNING id, public_id, job_number, status, updated_at',
+      [req.user.garageId, jobCardId, targetStatus],
+    );
+    await client.query(
+      'INSERT INTO job_card_status_changes (garage_id, job_card_id, changed_by_user_id, previous_status, new_status, reason) VALUES ($1, $2, $3, $4, $5, $6)',
+      [req.user.garageId, jobCardId, req.user.id, previousStatus, targetStatus, reason?.trim() || `Advanced to ${targetStatus}`],
+    );
+    await client.query('COMMIT');
+    return res.json({ data: changed.rows[0] });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    return next(error);
+  } finally {
+    client.release();
+  }
+});
+
 router.post('/:jobCardId/move-back', requireAuthenticatedUser, async (req, res, next) => {
   const jobCardId = parseId(req.params.jobCardId);
   if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
@@ -169,5 +310,7 @@ router.get('/:jobCardId/reception', requireAuthenticatedUser, async (req, res, n
 });
 
 export default router;
+
+
 
 
