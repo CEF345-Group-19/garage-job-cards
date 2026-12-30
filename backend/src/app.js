@@ -1,12 +1,63 @@
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
+import express from 'express';
+import healthRouter from './routes/health.js';
+import authRouter from './routes/auth.js';
+import customersRouter from './routes/customers.js';
+import vehiclesRouter from './routes/vehicles.js';
+import estimatesRouter from './routes/estimates.js';
+import jobCardsRouter from './routes/jobCards.js';
+import usersRouter from './routes/users.js';
+import jobRequestsRouter from './routes/jobRequests.js';
+import { authenticateRequest } from './middleware/authenticate.js';
 
 const app = express();
-app.use(helmet());
-app.use(cors());
-app.use(express.json());
 
-app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.disable('x-powered-by');
+app.use(express.json({ limit: '1mb' }));
 
-module.exports = app;
+app.use('/api/v1/health', healthRouter);
+app.use(authenticateRequest);
+app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/customers', customersRouter);
+app.use('/api/v1/vehicles', vehiclesRouter);
+app.use('/api/v1/estimates', estimatesRouter);
+app.use('/api/v1/job-cards', jobCardsRouter);
+app.use('/api/v1/users', usersRouter);
+app.use('/api/v1/job-requests', jobRequestsRouter);
+
+app.use((req, res) => {
+  res.status(404).json({
+    error: {
+      code: 'NOT_FOUND',
+      message: 'The requested resource was not found.',
+    },
+  });
+});
+
+app.use((error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  const status = Number(error.statusCode ?? error.status);
+  const statusCode = Number.isInteger(status) && status >= 400 && status <= 599
+    ? status
+    : 500;
+  const isServerError = statusCode >= 500;
+
+  if (isServerError) {
+    console.error(error);
+  }
+
+  return res.status(statusCode).json({
+    error: {
+      code: isServerError ? 'INTERNAL_SERVER_ERROR' : 'BAD_REQUEST',
+      message: isServerError ? 'An unexpected error occurred.' : error.message,
+    },
+  });
+});
+
+export default app;
+
+
+
+
