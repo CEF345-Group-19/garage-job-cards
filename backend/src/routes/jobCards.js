@@ -64,7 +64,6 @@ router.post('/:jobCardId/move-back', requireAuthenticatedUser, async (req, res, 
   }
 });
 
-export default router;
 
 router.get('/:jobCardId/reception', requireAuthenticatedUser, async (req, res, next) => {
   const jobCardId = parseId(req.params.jobCardId);
