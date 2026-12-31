@@ -9,6 +9,11 @@ import usersRouter from './routes/users.js';
 import jobRequestsRouter from './routes/jobRequests.js';
 import { authenticateRequest } from './middleware/authenticate.js';
 
+import garagesRouter from './routes/garages.js';
+import billingRouter from './routes/billing.js';
+
+import paymentsRouter from './routes/payments.js';
+
 const app = express();
 
 app.disable('x-powered-by');
@@ -17,6 +22,9 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/api/v1/health', healthRouter);
 app.use(authenticateRequest);
 app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/garages', garagesRouter);
+app.use('/api/v1', billingRouter);
+app.use('/api/v1/invoices', paymentsRouter);
 app.use('/api/v1/customers', customersRouter);
 app.use('/api/v1/vehicles', vehiclesRouter);
 app.use('/api/v1/estimates', estimatesRouter);
