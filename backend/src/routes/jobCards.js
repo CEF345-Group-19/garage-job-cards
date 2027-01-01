@@ -379,6 +379,102 @@ router.post('/:jobCardId/items', requireAuthenticatedUser, async (req, res, next
   } finally { client.release(); }
 });
 
+
+router.get('/:jobCardId/print', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!req.user.garageId || !['garage_admin', 'secretary', 'mechanic'].includes(req.user.role)) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage staff permission is required to print a job card.' } });
+  }
+
+  try {
+    const result = await pool.query(
+      'SELECT j.id, j.public_id, j.job_number, j.status, j.mileage_km, j.fuel_level_percent, ' +
+      'j.customer_complaint, j.expected_completion_at, j.created_at, j.updated_at, ' +
+      'g.name AS garage_name, g.address AS garage_address, g.contact_number AS garage_contact_number, g.email AS garage_email, ' +
+      'b.name AS branch_name, c.id AS customer_id, c.full_name AS customer_name, c.phone_number AS customer_phone_number, ' +
+      'c.alternative_phone AS customer_alternative_phone, c.email AS customer_email, ' +
+      'v.id AS vehicle_id, v.registration_number, v.chassis_number, v.engine_number, v.brand, v.model, v.model_year ' +
+      'FROM job_cards j JOIN garages g ON g.id = j.garage_id ' +
+      'JOIN customers c ON c.garage_id = j.garage_id AND c.id = j.customer_id ' +
+      'JOIN vehicles v ON v.garage_id = j.garage_id AND v.id = j.vehicle_id AND v.customer_id = j.customer_id ' +
+      'LEFT JOIN branches b ON b.garage_id = j.garage_id AND b.id = j.branch_id ' +
+      'WHERE j.garage_id = $1 AND j.id = $2',
+      [req.user.garageId, jobCardId],
+    );
+    if (!result.rowCount) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    if (req.user.role === 'mechanic' && !(await isMechanicAssigned(pool, req.user.garageId, jobCardId, req.user.id))) {
+      return res.status(403).json({ error: { code: 'NOT_ASSIGNED', message: 'Only the assigned mechanic can print this job card.' } });
+    }
+
+    const [receptionResult, assignmentResult, notesResult, itemsResult, statusResult] = await Promise.all([
+      pool.query(
+        'SELECT vr.received_at, vr.visible_damage, vr.available_accessories, u.full_name AS received_by_name ' +
+        'FROM vehicle_receptions vr JOIN users u ON u.garage_id = vr.garage_id AND u.id = vr.received_by_user_id ' +
+        'WHERE vr.garage_id = $1 AND vr.job_card_id = $2',
+        [req.user.garageId, jobCardId],
+      ),
+      pool.query(
+        'SELECT u.full_name AS mechanic_name, a.assigned_at FROM job_card_assignments a ' +
+        'JOIN users u ON u.garage_id = a.garage_id AND u.id = a.mechanic_user_id ' +
+        'WHERE a.garage_id = $1 AND a.job_card_id = $2 AND a.released_at IS NULL ORDER BY a.assigned_at DESC LIMIT 1',
+        [req.user.garageId, jobCardId],
+      ),
+      pool.query(
+        'SELECT n.note_type, n.note_text, n.customer_visible, n.created_at, u.full_name AS author_name ' +
+        'FROM job_card_notes n JOIN users u ON u.garage_id = n.garage_id AND u.id = n.author_user_id ' +
+        'WHERE n.garage_id = $1 AND n.job_card_id = $2 ORDER BY n.created_at, n.id',
+        [req.user.garageId, jobCardId],
+      ),
+      pool.query(
+        'SELECT i.item_type, i.description, i.quantity, i.unit_price_xaf, i.line_total_xaf, i.created_at, u.full_name AS entered_by_name ' +
+        'FROM job_card_items i JOIN users u ON u.garage_id = i.garage_id AND u.id = i.entered_by_user_id ' +
+        'WHERE i.garage_id = $1 AND i.job_card_id = $2 ORDER BY i.created_at, i.id',
+        [req.user.garageId, jobCardId],
+      ),
+      pool.query(
+        'SELECT previous_status, new_status, reason, changed_at, u.full_name AS changed_by_name ' +
+        'FROM job_card_status_changes s JOIN users u ON u.garage_id = s.garage_id AND u.id = s.changed_by_user_id ' +
+        'WHERE s.garage_id = $1 AND s.job_card_id = $2 ORDER BY s.changed_at, s.id',
+        [req.user.garageId, jobCardId],
+      ),
+    ]);
+
+    const row = result.rows[0];
+    const items = req.user.role === 'mechanic'
+      ? itemsResult.rows.map(({ unit_price_xaf, line_total_xaf, ...item }) => item)
+      : itemsResult.rows;
+    return res.json({
+      data: {
+        jobCard: {
+          id: row.id, public_id: row.public_id, job_number: row.job_number, status: row.status,
+          mileage_km: row.mileage_km, fuel_level_percent: row.fuel_level_percent,
+          customer_complaint: row.customer_complaint, expected_completion_at: row.expected_completion_at,
+          created_at: row.created_at, updated_at: row.updated_at,
+        },
+        garage: {
+          name: row.garage_name, address: row.garage_address,
+          contact_number: row.garage_contact_number, email: row.garage_email, branch_name: row.branch_name,
+        },
+        customer: {
+          id: row.customer_id, full_name: row.customer_name, phone_number: row.customer_phone_number,
+          alternative_phone: row.customer_alternative_phone, email: row.customer_email,
+        },
+        vehicle: {
+          id: row.vehicle_id, registration_number: row.registration_number, chassis_number: row.chassis_number,
+          engine_number: row.engine_number, brand: row.brand, model: row.model, model_year: row.model_year,
+        },
+        reception: receptionResult.rows[0] ?? null,
+        assigned_mechanic: assignmentResult.rows[0] ?? null,
+        notes: notesResult.rows,
+        items,
+        status_history: statusResult.rows,
+        generated_at: new Date().toISOString(),
+      },
+    });
+  } catch (error) { return next(error); }
+});
+
 router.post('/:jobCardId/move-back', requireAuthenticatedUser, async (req, res, next) => {
   const jobCardId = parseId(req.params.jobCardId);
   if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
@@ -459,6 +555,7 @@ router.get('/:jobCardId/reception', requireAuthenticatedUser, async (req, res, n
 });
 
 export default router;
+
 
 
 

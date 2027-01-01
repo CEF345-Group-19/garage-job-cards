@@ -98,3 +98,9 @@ Customers can request service for a vehicle already registered to their own acco
 
 Run `npm run db:migrate` from this folder to create the customer request table before using these routes.
 
+
+## Printable job card data
+
+- `GET /api/v1/job-cards/:jobCardId/print` — garage administrator or secretary gets the print data; an assigned mechanic can also get it, with item prices removed.
+
+The response includes garage and branch details, customer and vehicle details, job-card and reception details, the current mechanic assignment, notes, work items, status history, and a generation timestamp. The endpoint returns JSON for the frontend to render and print; it does not generate a PDF.
