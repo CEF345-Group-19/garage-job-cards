@@ -230,6 +230,155 @@ router.patch('/:jobCardId/status', requireAuthenticatedUser, async (req, res, ne
   }
 });
 
+
+async function isMechanicAssigned(db, garageId, jobCardId, userId) {
+  const result = await db.query(
+    'SELECT 1 FROM job_card_assignments WHERE garage_id = $1 AND job_card_id = $2 AND mechanic_user_id = $3 AND released_at IS NULL',
+    [garageId, jobCardId, userId],
+  );
+  return result.rowCount > 0;
+}
+
+router.get('/:jobCardId/notes', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!req.user.garageId || !['garage_admin', 'secretary', 'mechanic', 'customer'].includes(req.user.role)) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage staff or the job card customer is required.' } });
+  }
+  try {
+    const card = await pool.query('SELECT id, customer_id FROM job_cards WHERE garage_id = $1 AND id = $2', [req.user.garageId, jobCardId]);
+    if (!card.rowCount || (req.user.role === 'customer' && String(card.rows[0].customer_id) !== String(req.user.customerId))) {
+      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    }
+    if (req.user.role === 'mechanic' && !(await isMechanicAssigned(pool, req.user.garageId, jobCardId, req.user.id))) {
+      return res.status(403).json({ error: { code: 'NOT_ASSIGNED', message: 'Only the assigned mechanic can view these job card notes.' } });
+    }
+    const result = await pool.query(
+      'SELECT n.id, n.job_card_id, n.note_type, n.note_text, n.customer_visible, n.created_at, ' +
+      'u.id AS author_user_id, u.full_name AS author_name FROM job_card_notes n ' +
+      'JOIN users u ON u.garage_id = n.garage_id AND u.id = n.author_user_id ' +
+      'WHERE n.garage_id = $1 AND n.job_card_id = $2 AND ($3::boolean = FALSE OR n.customer_visible = TRUE) ' +
+      'ORDER BY n.created_at, n.id',
+      [req.user.garageId, jobCardId, req.user.role === 'customer'],
+    );
+    return res.json({ data: result.rows });
+  } catch (error) { return next(error); }
+});
+
+router.post('/:jobCardId/notes', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!req.user.garageId || !['garage_admin', 'secretary', 'mechanic'].includes(req.user.role)) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage staff permission is required to add job card notes.' } });
+  }
+  const { note_type: noteType, note_text: noteText } = req.body ?? {};
+  const allowedTypes = req.user.role === 'mechanic'
+    ? ['diagnosis', 'repair', 'recommendation', 'mechanic_note']
+    : ['diagnosis', 'repair', 'recommendation', 'mechanic_note', 'quality_check'];
+  if (typeof noteType !== 'string' || !allowedTypes.includes(noteType)) return badRequest(res, 'note_type must be a valid note category for your role.');
+  if (typeof noteText !== 'string' || !noteText.trim() || noteText.trim().length > 5000) return badRequest(res, 'note_text is required and must be at most 5000 characters.');
+  const customerVisible = req.body?.customer_visible ?? false;
+  if (typeof customerVisible !== 'boolean') return badRequest(res, 'customer_visible must be true or false.');
+  if (req.user.role === 'mechanic' && customerVisible) return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Mechanics cannot publish customer-visible notes.' } });
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const card = await client.query('SELECT status FROM job_cards WHERE garage_id = $1 AND id = $2 FOR UPDATE', [req.user.garageId, jobCardId]);
+    if (!card.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    }
+    if (['collected', 'cancelled'].includes(card.rows[0].status)) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: { code: 'JOB_CARD_CLOSED', message: 'Notes cannot be added to a collected or cancelled job card.' } });
+    }
+    if (req.user.role === 'mechanic' && !(await isMechanicAssigned(client, req.user.garageId, jobCardId, req.user.id))) {
+      await client.query('ROLLBACK');
+      return res.status(403).json({ error: { code: 'NOT_ASSIGNED', message: 'Only the assigned mechanic can add notes to this job card.' } });
+    }
+    const result = await client.query(
+      'INSERT INTO job_card_notes (garage_id, job_card_id, author_user_id, note_type, note_text, customer_visible) ' +
+      'VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, job_card_id, note_type, note_text, customer_visible, created_at',
+      [req.user.garageId, jobCardId, req.user.id, noteType, noteText.trim(), req.user.role === 'mechanic' ? false : customerVisible],
+    );
+    await client.query('COMMIT');
+    return res.status(201).json({ data: { ...result.rows[0], author_user_id: req.user.id, author_name: req.user.fullName } });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    return next(error);
+  } finally { client.release(); }
+});
+
+router.get('/:jobCardId/items', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!req.user.garageId || !['garage_admin', 'secretary', 'mechanic'].includes(req.user.role)) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage staff permission is required to view job card items.' } });
+  }
+  try {
+    const card = await pool.query('SELECT id FROM job_cards WHERE garage_id = $1 AND id = $2', [req.user.garageId, jobCardId]);
+    if (!card.rowCount) return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    if (req.user.role === 'mechanic' && !(await isMechanicAssigned(pool, req.user.garageId, jobCardId, req.user.id))) {
+      return res.status(403).json({ error: { code: 'NOT_ASSIGNED', message: 'Only the assigned mechanic can view these job card items.' } });
+    }
+    const result = await pool.query(
+      'SELECT i.id, i.job_card_id, i.item_type, i.description, i.quantity, i.unit_price_xaf, i.line_total_xaf, ' +
+      'i.reason_after_completion, i.created_at, u.id AS entered_by_user_id, u.full_name AS entered_by_name ' +
+      'FROM job_card_items i JOIN users u ON u.garage_id = i.garage_id AND u.id = i.entered_by_user_id ' +
+      'WHERE i.garage_id = $1 AND i.job_card_id = $2 ORDER BY i.created_at, i.id',
+      [req.user.garageId, jobCardId],
+    );
+    return res.json({ data: result.rows });
+  } catch (error) { return next(error); }
+});
+
+router.post('/:jobCardId/items', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!req.user.garageId || !['garage_admin', 'secretary', 'mechanic'].includes(req.user.role)) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage staff permission is required to record job card work items.' } });
+  }
+  const { item_type: itemType, description, quantity = 1, unit_price_xaf: unitPrice } = req.body ?? {};
+  if (!['part', 'labour'].includes(itemType)) return badRequest(res, 'item_type must be part or labour.');
+  if (typeof description !== 'string' || !description.trim() || description.trim().length > 255) return badRequest(res, 'description is required and must be at most 255 characters.');
+  if (typeof quantity !== 'number' || !Number.isFinite(quantity) || quantity <= 0 || quantity > 99_999_999.99) return badRequest(res, 'quantity must be positive and have at most two decimal places.');
+  const quantityHundredths = Math.round(quantity * 100);
+  if (Math.abs(quantity * 100 - quantityHundredths) > 0.000001) return badRequest(res, 'quantity must have at most two decimal places.');
+  if (!Number.isSafeInteger(unitPrice) || unitPrice < 0) return badRequest(res, 'unit_price_xaf must be a non-negative whole number.');
+  const lineTotal = (BigInt(quantityHundredths) * BigInt(unitPrice) + 50n) / 100n;
+  if (lineTotal > 9_223_372_036_854_775_807n) return badRequest(res, 'The item line total is too large.');
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const card = await client.query('SELECT status FROM job_cards WHERE garage_id = $1 AND id = $2 FOR UPDATE', [req.user.garageId, jobCardId]);
+    if (!card.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    }
+    if (['completed', 'quality_check', 'ready_for_collection', 'collected', 'cancelled'].includes(card.rows[0].status)) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: { code: 'JOB_CARD_CLOSED', message: 'Work items can only be recorded before the job reaches completion.' } });
+    }
+    if (req.user.role === 'mechanic' && !(await isMechanicAssigned(client, req.user.garageId, jobCardId, req.user.id))) {
+      await client.query('ROLLBACK');
+      return res.status(403).json({ error: { code: 'NOT_ASSIGNED', message: 'Only the assigned mechanic can record items on this job card.' } });
+    }
+    const result = await client.query(
+      'INSERT INTO job_card_items (garage_id, job_card_id, entered_by_user_id, item_type, description, quantity, unit_price_xaf, line_total_xaf) ' +
+      'VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ' +
+      'RETURNING id, job_card_id, item_type, description, quantity, unit_price_xaf, line_total_xaf, created_at',
+      [req.user.garageId, jobCardId, req.user.id, itemType, description.trim(), (quantityHundredths / 100).toFixed(2), String(unitPrice), String(lineTotal)],
+    );
+    await client.query('COMMIT');
+    return res.status(201).json({ data: { ...result.rows[0], entered_by_user_id: req.user.id, entered_by_name: req.user.fullName } });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    return next(error);
+  } finally { client.release(); }
+});
+
 router.post('/:jobCardId/move-back', requireAuthenticatedUser, async (req, res, next) => {
   const jobCardId = parseId(req.params.jobCardId);
   if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
@@ -310,6 +459,7 @@ router.get('/:jobCardId/reception', requireAuthenticatedUser, async (req, res, n
 });
 
 export default router;
+
 
 
 
