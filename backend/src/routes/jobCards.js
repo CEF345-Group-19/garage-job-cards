@@ -475,6 +475,89 @@ router.get('/:jobCardId/print', requireAuthenticatedUser, async (req, res, next)
   } catch (error) { return next(error); }
 });
 
+
+router.post('/:jobCardId/collect', requireAuthenticatedUser, async (req, res, next) => {
+  const jobCardId = parseId(req.params.jobCardId);
+  if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
+  if (!req.user.garageId || !['garage_admin', 'secretary'].includes(req.user.role)) {
+    return res.status(403).json({ error: { code: 'FORBIDDEN', message: 'Garage administrator or secretary permission is required to record vehicle collection.' } });
+  }
+  const collectingPersonName = req.body?.collecting_person_name;
+  const handoverConfirmation = req.body?.handover_confirmation;
+  if (typeof collectingPersonName !== 'string' || !collectingPersonName.trim() || collectingPersonName.trim().length > 180) {
+    return badRequest(res, 'collecting_person_name is required and must be at most 180 characters.');
+  }
+  if (typeof handoverConfirmation !== 'string' || !handoverConfirmation.trim() || handoverConfirmation.trim().length > 1000) {
+    return badRequest(res, 'handover_confirmation is required and must be at most 1000 characters.');
+  }
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const card = await client.query(
+      'SELECT status FROM job_cards WHERE garage_id = $1 AND id = $2 FOR UPDATE',
+      [req.user.garageId, jobCardId],
+    );
+    if (!card.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Job card not found.' } });
+    }
+    if (card.rows[0].status !== 'ready_for_collection') {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: { code: 'NOT_READY_FOR_COLLECTION', message: 'The job card must be ready for collection first.' } });
+    }
+
+    const bill = await client.query(
+      'SELECT i.id, i.billing_status, ' +
+      'i.total_amount_xaf - COALESCE((SELECT SUM(p.amount_xaf) FROM payments p ' +
+      'JOIN invoices paid_invoice ON paid_invoice.garage_id = p.garage_id AND paid_invoice.id = p.invoice_id ' +
+      'WHERE p.garage_id = $1 AND paid_invoice.job_card_id = $2), 0) AS balance_xaf ' +
+      'FROM invoices i WHERE i.garage_id = $1 AND i.job_card_id = $2 ' +
+      'ORDER BY i.revision_number DESC LIMIT 1',
+      [req.user.garageId, jobCardId],
+    );
+    if (!bill.rowCount) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: { code: 'INVOICE_REQUIRED', message: 'A current invoice is required before normal collection.' } });
+    }
+    if (bill.rows[0].billing_status !== 'current') {
+      await client.query('ROLLBACK');
+      return res.status(409).json({ error: { code: 'INVOICE_OUT_OF_DATE', message: 'The invoice must be current before collection.' } });
+    }
+    if (BigInt(bill.rows[0].balance_xaf) > 0n) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({
+        error: { code: 'BALANCE_DUE', message: 'The outstanding invoice balance must be paid before normal collection.' },
+        balance_xaf: bill.rows[0].balance_xaf,
+      });
+    }
+
+    const handover = await client.query(
+      'INSERT INTO vehicle_handovers (garage_id, job_card_id, released_by_user_id, collecting_person_name, handover_confirmation) ' +
+      'VALUES ($1, $2, $3, $4, $5) ' +
+      'RETURNING id, job_card_id, collecting_person_name, handover_confirmation, released_at',
+      [req.user.garageId, jobCardId, req.user.id, collectingPersonName.trim(), handoverConfirmation.trim()],
+    );
+    const changed = await client.query(
+      "UPDATE job_cards SET status = 'collected', updated_at = CURRENT_TIMESTAMP " +
+      'WHERE garage_id = $1 AND id = $2 RETURNING id, public_id, job_number, status, updated_at',
+      [req.user.garageId, jobCardId],
+    );
+    await client.query(
+      'INSERT INTO job_card_status_changes (garage_id, job_card_id, changed_by_user_id, previous_status, new_status, reason) ' +
+      "VALUES ($1, $2, $3, 'ready_for_collection', 'collected', $4)",
+      [req.user.garageId, jobCardId, req.user.id, 'Normal collection completed after full payment.'],
+    );
+    await client.query('COMMIT');
+    return res.status(201).json({ data: { jobCard: changed.rows[0], handover: handover.rows[0] } });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    return next(error);
+  } finally {
+    client.release();
+  }
+});
+
 router.post('/:jobCardId/move-back', requireAuthenticatedUser, async (req, res, next) => {
   const jobCardId = parseId(req.params.jobCardId);
   if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');
@@ -555,6 +638,7 @@ router.get('/:jobCardId/reception', requireAuthenticatedUser, async (req, res, n
 });
 
 export default router;
+
 
 
 

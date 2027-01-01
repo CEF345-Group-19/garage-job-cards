@@ -104,3 +104,9 @@ Run `npm run db:migrate` from this folder to create the customer request table b
 - `GET /api/v1/job-cards/:jobCardId/print` — garage administrator or secretary gets the print data; an assigned mechanic can also get it, with item prices removed.
 
 The response includes garage and branch details, customer and vehicle details, job-card and reception details, the current mechanic assignment, notes, work items, status history, and a generation timestamp. The endpoint returns JSON for the frontend to render and print; it does not generate a PDF.
+
+## Vehicle collection
+
+- `POST /api/v1/job-cards/:jobCardId/collect` — garage administrator or secretary records `collecting_person_name` and `handover_confirmation`; the job card must be ready for collection and its latest invoice must be current and fully paid.
+
+The collection and handover record are saved together with the `collected` status and status-history entry. Unpaid collection remains the separate garage-administrator override workflow.
