@@ -616,6 +616,7 @@ router.post('/:jobCardId/move-back', requireAuthenticatedUser, async (req, res, 
   }
 });
 
+
 router.get('/:jobCardId/reception', requireAuthenticatedUser, async (req, res, next) => {
   const jobCardId = parseId(req.params.jobCardId);
   if (!jobCardId) return badRequest(res, 'jobCardId must be a positive integer.');

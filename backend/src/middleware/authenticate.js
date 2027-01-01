@@ -24,7 +24,8 @@ export async function authenticateRequest(req, res, next) {
       `SELECT u.id, u.public_id AS "publicId", u.garage_id AS "garageId", u.branch_id AS "branchId", u.customer_id AS "customerId", u.role, u.full_name AS "fullName", u.email
        FROM auth_sessions s
        JOIN users u ON u.id = s.user_id
-       WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > CURRENT_TIMESTAMP AND u.is_active = TRUE`,
+       WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > CURRENT_TIMESTAMP AND u.is_active = TRUE
+ AND NOT EXISTS (SELECT 1 FROM garages g WHERE g.id = u.garage_id AND g.is_suspended)`,
       [tokenHash],
     );
     if (!result.rowCount) {
