@@ -1,0 +1,97 @@
+/* ==========================================================================
+   GARCARD Design System — Tokens
+   Workshop Ticket Metaphor: warm off-white drafting paper, deep graphite ink,
+   ruled ledger lines, signal orange primary action.
+   Zero external runtime URLs. Zero generic SaaS gradients or glassmorphism.
+   ========================================================================== */
+
+:root {
+  /* Paper & Ink palette */
+  --paper: #f2efe8;
+  --paper-deep: #e6e0d4;
+  --surface: #ffffff;
+  --surface-tint: #faf8f4;
+  --ink: #171a1e;
+  --ink-secondary: #3f464e;
+  --ink-muted: #5a6169;
+  --ink-subtle: #737a82;
+  --rule: #d5cec0;
+  --rule-strong: #b4ab99;
+
+  /* Workshop signal accent */
+  --accent: #c9410e;
+  --accent-hover: #a53308;
+  --accent-wash: #fcebe4;
+  --accent-border: #efc1b0;
+
+  /* Feedback */
+  --danger: #991b1b;
+  --danger-bg: #fdecec;
+  --danger-border: #f4b6b6;
+  --warn: #8a5000;
+  --warn-bg: #fef4df;
+  --warn-border: #f2cf88;
+  --ok: #166534;
+  --ok-bg: #e3f4ea;
+  --ok-border: #9fd7b4;
+  --info: #1d527d;
+  --info-bg: #e7f1f8;
+  --info-border: #a7cce6;
+
+  /* Status stamp colors (color-blind-safe semantic pairs, always with icon + text) */
+  --st-received-fg: #334155;
+  --st-received-bg: #edf1f5;
+  --st-diagnosing-fg: #1d527d;
+  --st-diagnosing-bg: #e6f0f8;
+  --st-waiting_for_approval-fg: #8a5000;
+  --st-waiting_for_approval-bg: #fef3dc;
+  --st-in_progress-fg: #b83b0b;
+  --st-in_progress-bg: #fcebe4;
+  --st-waiting_for_parts-fg: #7c2d12;
+  --st-waiting_for_parts-bg: #f6e7e0;
+  --st-completed-fg: #0f625b;
+  --st-completed-bg: #e1f3f1;
+  --st-quality_check-fg: #2b3878;
+  --st-quality_check-bg: #eaedfa;
+  --st-ready_for_collection-fg: #166534;
+  --st-ready_for_collection-bg: #e3f4ea;
+  --st-collected-fg: #374151;
+  --st-collected-bg: #e5e7eb;
+  --st-cancelled-fg: #991b1b;
+  --st-cancelled-bg: #fdecec;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  /* Spacing (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+
+  /* Radii (crisp workshop ticket corners, not overly bubbly) */
+  --r-xs: 3px;
+  --r-sm: 5px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-ticket: 0 1px 0 rgba(23, 26, 30, 0.08), 0 3px 10px rgba(23, 26, 30, 0.06);
+  --shadow-overlay: 0 12px 32px rgba(23, 26, 30, 0.24);
+
+  /* Layout */
+  --tap: 44px;
+  --topbar-h: 58px;
+  --bottomnav-h: 64px;
+  --sidebar-w: 224px;
+  --max-w: 1320px;
+
+  /* Focus ring */
+  --focus: 0 0 0 3px rgba(201, 65, 14, 0.42);
+}
