@@ -1,4 +1,7 @@
 import express from 'express';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import healthRouter from './routes/health.js';
 import authRouter from './routes/auth.js';
 import customersRouter from './routes/customers.js';
@@ -13,6 +16,11 @@ import garagesRouter from './routes/garages.js';
 import billingRouter from './routes/billing.js';
 
 import paymentsRouter from './routes/payments.js';
+import dashboardRouter from './routes/dashboard.js';
+import garageSettingsRouter from './routes/garageSettings.js';
+import notificationsRouter from './routes/notifications.js';
+
+const clientDistDir = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
 const app = express();
 
@@ -31,6 +39,17 @@ app.use('/api/v1/estimates', estimatesRouter);
 app.use('/api/v1/job-cards', jobCardsRouter);
 app.use('/api/v1/users', usersRouter);
 app.use('/api/v1/job-requests', jobRequestsRouter);
+app.use('/api/v1/dashboard', dashboardRouter);
+app.use('/api/v1/garage/settings', garageSettingsRouter);
+app.use('/api/v1/notifications', notificationsRouter);
+
+// Serve built React app from the same Express server when client/dist exists (single deploy).
+if (fs.existsSync(clientDistDir)) {
+  app.use(express.static(clientDistDir));
+  app.get(/^(?!\/api\/).*/, (req, res) => {
+    res.sendFile(path.join(clientDistDir, 'index.html'));
+  });
+}
 
 app.use((req, res) => {
   res.status(404).json({
